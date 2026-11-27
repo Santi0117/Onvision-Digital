@@ -12,6 +12,8 @@ export type Seleccion = {
   price: string;
   priceAlt?: string;
   period: string;
+  /** Un solo pago (Google Ads y Meta Ads), no una mensualidad. */
+  unico?: boolean;
 };
 
 const COPY = digitalPlans.paySheet;
@@ -134,7 +136,7 @@ export default function Pago({ seleccion, alCerrar }: { seleccion: Seleccion | n
           >
             <div className="od-pago__cabeza">
               <div>
-                <p className="od-mono od-pago__rotulo">{COPY.monthlyLabel}</p>
+                <p className="od-mono od-pago__rotulo">{seleccion.unico ? COPY.onceLabel : COPY.monthlyLabel}</p>
                 <h2 id={titulo} className="od-pago__titulo">
                   {COPY.title}
                 </h2>
@@ -156,7 +158,7 @@ export default function Pago({ seleccion, alCerrar }: { seleccion: Seleccion | n
               </p>
               {seleccion.priceAlt ? (
                 <p className="od-pago__alt">
-                  {COPY.colonesLabel} <b>{seleccion.priceAlt}</b> {COPY.colonesNote}
+                  {COPY.colonesLabel} <b>{seleccion.priceAlt}</b> {seleccion.unico ? COPY.colonesOnceNote : COPY.colonesNote}
                 </p>
               ) : null}
             </div>
@@ -174,7 +176,7 @@ export default function Pago({ seleccion, alCerrar }: { seleccion: Seleccion | n
             </label>
 
             <p id={nota} className="od-pago__nota">
-              {COPY.note}
+              {seleccion.unico ? COPY.onceNote : COPY.note}
             </p>
 
             {error ? (

@@ -48,7 +48,8 @@ export async function POST(req: Request) {
   const categoryLabel = body.categoryLabel?.trim();
   const companyName = body.companyName?.trim();
 
-  const descriptionParts = ["Mensualidad"];
+  // "Mensualidad", o "Pago único" en las campañas de Google y Meta.
+  const descriptionParts: string[] = [plan.concept ?? "Mensualidad"];
   if (companyName) descriptionParts.push(companyName);
   if (categoryLabel && planName) {
     descriptionParts.push(`${categoryLabel} · ${planName}`);

@@ -117,6 +117,18 @@
   justify-content: center;
 }
 
+/* Packs: tres juntos, un poco más anchos. */
+.od-planes__grilla--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  max-width: 1240px;
+}
+
+/* Marketing: dos por fila. Arriba de la segunda queda aire para la pestaña de "Incluye Meta Ads". */
+.od-planes__grilla--4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  row-gap: 64px;
+}
+
 .od-plan {
   position: relative;
   display: flex;
@@ -320,7 +332,8 @@
 }
 
 .od-planes__custom a,
-.od-planes__unico a {
+.od-planes__unico a,
+.od-planes__ir {
   font-weight: 700;
   color: var(--tinta);
   text-decoration: underline;
@@ -328,8 +341,27 @@
   text-underline-offset: 4px;
 }
 
+/* "Mira los Packs": un botón (cambia de pestaña) que se ve como los enlaces. */
+.od-planes__ir {
+  display: inline;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Tres tarjetas no caben juntas en una tableta: una debajo de la otra. */
+@media (max-width: 1060px) {
+  .od-planes__grilla--3 {
+    grid-template-columns: minmax(0, 560px);
+    justify-content: center;
+    gap: 70px;
+  }
+}
+
 @media (max-width: 760px) {
-  .od-planes__grilla--2 {
+  .od-planes__grilla--2,
+  .od-planes__grilla--4 {
     grid-template-columns: 1fr;
     gap: 70px;
   }
