@@ -5,7 +5,8 @@ import { Flecha, Ojo } from "./ui";
 const COPY = {
   success: {
     label: "Pago",
-    title: "Listo. Recibimos tu mensualidad.",
+    // "Pago" y no "mensualidad": las campañas de Google y Meta se pagan una sola vez.
+    title: "Listo. Recibimos tu pago.",
     body: "Si acabas de completar el pago en Onvo, tu plan quedó registrado. Te contactamos pronto para activar o continuar el proyecto.",
     primary: "Volver a planes",
     secondary: "Agendar reunión",
